@@ -141,3 +141,11 @@ fn primitive_branch_payload_is_copied_into_the_output() {
     assert!(generated.bindings.contains("r#integer:branch_value}"));
     assert!(!generated.bindings.contains("branch_value.clone()"));
 }
+
+#[test]
+fn signal_input_without_paired_output_returns_error() {
+    let mut schema = schema();
+    schema.signal = "Signal [] [ Move ] [] []".into();
+    let error = schema.generate_nexus().err().unwrap().to_string();
+    assert_eq!(error, "Signal input Move has no paired output");
+}

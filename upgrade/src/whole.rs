@@ -205,7 +205,10 @@ impl WholeReading for NexusSchema {
                     .iter()
                     .position(|e| e.entry_name().is_ok_and(|n| n == name));
                 let outcome = if let Some(index) = index {
-                    signal.entries[2][index].entry_name()?
+                    signal.entries[2]
+                        .get(index)
+                        .ok_or_else(|| anyhow::anyhow!("Signal input {name} has no paired output"))?
+                        .entry_name()?
                 } else {
                     positions
                         .last()
